@@ -1,0 +1,7 @@
+Third-party fonts embedded in en/index.html (WOFF data URIs, Basic Latin subsets)
+
+1. "Kufi" = Noto Kufi Arabic Black, Latin glyphs only. Copyright 2019 Google LLC. Copyright 2022 The Noto Project Authors.
+2. "Body" = Noto Sans Medium and SemiBold, Latin glyphs only. Copyright 2015-2022 Google LLC. The Noto Project Authors.
+3. "Seal" = Droid Sans Fallback, one glyph (U+6708), Apache License 2.0.
+
+Noto fonts are licensed under the SIL Open Font License 1.1. Full licence texts: ../LICENSE-fonts.txt
