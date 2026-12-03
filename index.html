@@ -358,7 +358,7 @@ function bankPath(){seed=5;var x=-520,d='M-520 520';while(x<920){var w=16+Math.r
 function nightBack(on){var s=stars(160,on)+'<path data-r="bank" d="'+bankPath()+'" '+LA+' stroke-width="1.6" opacity=".55"/>';
  for(var i=0;i<4;i++){var y=540+i*22;s+='<path data-r="w'+i+'" d="M-400 '+y+' q20 -6 40 0'+' t40 0'.repeat(34)+'" fill="none" stroke="var(--wl)" stroke-width="'+(1.2+i*.2)+'" opacity="'+(.9-i*.12)+'"/>'}
  return s}
-function M5(){return WIDE?{x:480,y:170,s:1.2}:{x:335,y:150,s:.8}}
+function M5(){return WIDE?{x:480,y:170,s:1.2}:{x:312,y:150,s:.8}}
 
 /* ---------- restaurant pieces (assembled coords in 400x800 space) ---------- */
 var P=[
@@ -462,7 +462,7 @@ S[1]={bg:[IV,INK,0],build:function(){
   $('[data-r=trail]',r).setAttribute("stroke-dashoffset",-p*60);}};
 // 3 car
 S[2]={bg:[IV,INK,0],build:function(){
- seed=31;var x0=WIDE?420:272,s=WIDE?1.25:.9,xs=WIDE?330:218,sk='';
+ seed=31;var x0=WIDE?420:268,s=WIDE?1.25:.75,xs=WIDE?330:212,sk='';
  [[0,120],[32,170],[64,100],[96,150],[128,190]].forEach(function(b){var bx=x0+b[0]*s,h=b[1]*s,w=28*s;sk+='<path d="'+jrect(bx,520-h,w,h,1.2)+'"/>';for(var j=0;j<h/(26*s)-1;j++)sk+='<path d="M'+f1(bx+8*s)+' '+f1(520-h+12*s+j*24*s)+' h'+f1(5*s)+' M'+f1(bx+17*s)+' '+f1(520-h+12*s+j*24*s)+' h'+f1(5*s)+'" stroke-width="2.4"/>'});
  var car='<g data-r="car"><g data-r="cs" '+LA+'>'+
   '<path d="M-76 -14 C-78 -30 -70 -40 -54 -44 L-34 -48 C-28 -64 -20 -76 -6 -78 L26 -78 C40 -76 48 -62 54 -48 L66 -44 C78 -40 80 -28 78 -14 L60 -14 M-28 -14 L28 -14 M-60 -14 L-76 -14"/>'+
@@ -477,7 +477,7 @@ S[2]={bg:[IV,INK,0],build:function(){
   (WIDE?palm(-150,530,1.2)+palm(-40,530,1):palm(10,530,.0001))+'</g>'+
   '<g '+LA+'>'+'<path d="'+jpath([[-400,514],[0,515],[400,514],[800,515]],1.4)+jpath([[-400,542],[0,541],[400,542],[800,541]],1.4)+'"/><path data-r="dash" d="M-400 528 H800" stroke-width="2" stroke-dasharray="26 22"/></g>'+car},
  up:function(r,p){
-  var xe=WIDE?190:120,xs0=WIDE?-250:-100,cs=WIDE?1.35:1,x=lerp(xs0,xe,sm(p,0,.9));
+  var xe=WIDE?190:90,xs0=WIDE?-250:-100,cs=WIDE?1.35:.85,x=lerp(xs0,xe,sm(p,0,.9));
   $('[data-r=car]',r).setAttribute("transform","translate("+x+" 534) scale("+cs+")");
   var a=p*900;$('[data-r=wh1]',r).setAttribute("transform","rotate("+a+" -44 -6)");$('[data-r=wh2]',r).setAttribute("transform","rotate("+a+" 44 -6)");
   $('[data-r=sky]',r).setAttribute("opacity",sm(p,.2,.6));$('[data-r=dash]',r).setAttribute("stroke-dashoffset",-p*200);}};
@@ -564,11 +564,13 @@ S[7]={bg:[NI,IV,1],build:function(){
 
 
 /* ---------- build story ---------- */
+var CY=[300,430,430,430,430,430,420,276];
+function wrapA(sc){var h=sc.build();if(WIDE)return h;var cy=CY[S.indexOf(sc)];return '<g transform="translate(200 392) scale(1.15) translate(-200 -'+cy+')">'+h+'</g>'}
 var story=$("#story"),scenes=[];
 S.forEach(function(sc,i){
  var s=document.createElement("section");s.className="scene";s.id="scene"+(i+1);if((i===1||i===2)&&!/shot=/.test(location.search))s.style.height="200svh";
  var dark=sc.bg[0]===NI||i===3;
- s.innerHTML='<div class="stage"><svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+sc.build()+'</svg>'+
+ s.innerHTML='<div class="stage"><svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+wrapA(sc)+'</svg>'+
  '<div class="num">'+ar(i+1)+' / ٨</div>'+(i===4?'':'<p class="cap kufi"'+(i===7?' style="padding-bottom:calc(17svh + env(safe-area-inset-bottom))"':'')+'>'+T.captions[i]+'</p>')+
  (i===4?'<div class="act"><button class="btn fill" id="openBag">افتح الشنطة</button></div>':'')+
  (i===7?'<div class="act" style="opacity:0"><a class="btn fill" href="#menu">شوف المنيو</a></div>':'')+
@@ -578,7 +580,7 @@ S.forEach(function(sc,i){
 $("#openBag").addEventListener("click",function(){window.__bag=1;req();var s=scenes[4].el,y=s.offsetTop+ .92*(s.offsetHeight-innerHeight);scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 
 /* ---------- scroll driver ---------- */
-function vb(){var w=innerWidth/innerHeight>1.05;if(w!==WIDE){WIDE=w;scenes.forEach(function(o){o.svg.innerHTML=o.sc.build()})}
+function vb(){var w=innerWidth/innerHeight>1.05;if(w!==WIDE){WIDE=w;scenes.forEach(function(o){o.svg.innerHTML=wrapA(o.sc)})}
  scenes.forEach(function(o){if(WIDE){var h=540,wd=h*innerWidth/innerHeight;o.svg.setAttribute("viewBox",f1(200-wd/2)+" 110 "+f1(wd)+" "+h)}else o.svg.setAttribute("viewBox","0 0 400 800")})}
 vb();addEventListener("resize",vb);
 var SHOTQ=location.search.match(/shot=([^&]+)/),SHOT=null;
