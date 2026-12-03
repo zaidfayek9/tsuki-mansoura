@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer}
 .speech{position:absolute;left:0;bottom:-78px;width:190px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
 #chefWalk.point~.x{}.food-h:has(#chefWalk.point:not(.out)) .speech{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){#chefWalk,#chefWalk.in,#chefWalk.point,#chefWalk.out{transition:none}}.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.pkg{position:relative;padding:16px 10px 14px}@media(max-width:640px){.pkgs{grid-template-columns:1fr;max-width:300px;margin-inline:auto}}.note{font-size:12px;opacity:.5;margin-top:14px}
-.map{width:100%;height:auto;border:1px solid rgba(180,134,63,.4);display:block;margin-bottom:18px;background:#0b171d}
+.map{width:100%;height:auto;border:1px solid rgba(180,134,63,.4);display:block;margin-bottom:18px;background:#0F1D24}
 .addr{font-size:18px;margin-bottom:4px}
 .sub{opacity:.7;font-size:14px;margin-bottom:18px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -188,7 +188,7 @@ html[data-o=b] .prim{color:#F7F2E8}
 
 <section class="sec" id="place"><div class="bd" data-c="#F7F2E8" data-w="2.4"></div><span class="num2">١٠</span><div class="in">
   <div class="kick">المكان</div><h2>على النيل</h2><div class="rule"></div>
-  <svg class="map" id="mapArt" viewBox="0 0 400 240" role="img" aria-label="خريطة تقريبية: المطعم على كورنيش النيل في المنصورة" style="color:#16232B;display:block;width:100%;height:auto"></svg>
+  <svg class="map" id="mapArt" viewBox="0 0 400 240" role="img" aria-label="خريطة تقريبية: المطعم على كورنيش النيل في المنصورة" style="color:#F7F2E8;display:block;width:100%;height:auto"></svg>
   <p class="addr" id="addr"></p><p class="sub" id="addrHint"></p>
   <div class="row"><a class="btn fill" id="mapBtn" target="_blank" rel="noopener">افتح في الخرائط</a><a class="btn" id="callBtn">اتصل بينا</a></div>
   <p class="note">الخريطة هنا رسمة تقريبية. العنوان الفعلي يتحدد قبل الإطلاق.</p>
@@ -218,7 +218,7 @@ html[data-o=b] .prim{color:#F7F2E8}
   <div class="kick">عن الشيف</div><h2 id="chefName"></h2><div class="rule"></div>
   <div class="chef">
     <svg viewBox="0 0 300 340" role="img" aria-label="رسمة للشيف بالحبر">
-      <rect width="300" height="340" fill="#16232B"/>
+      <rect width="300" height="340" fill="#0F1D24"/>
       <circle cx="226" cy="76" r="30" fill="none" stroke="#F7F2E8" stroke-width="1.5"/>
       <g fill="none" stroke="#F7F2E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M92 112 C84 70 112 42 150 42 S216 70 208 112 Z"/>
@@ -694,7 +694,7 @@ $("#tabs").addEventListener("click",function(){setTimeout(drawAll,0)});
 ["pointerup","pointercancel","pointerleave"].forEach(function(ev){document.addEventListener(ev,function(){[].forEach.call(document.querySelectorAll(".pr"),function(b){b.classList.remove("pr")})},true)});
 var chop=$("#chop");function chopGo(){if(!chop||matchMedia("(prefers-reduced-motion:reduce)").matches)return 0;var ps=chop.querySelectorAll(".st,.pc");chop.classList.remove("go");[].forEach.call(ps,function(n){n.style.animation="none"});void chop.getBoundingClientRect();[].forEach.call(ps,function(n){n.style.animation=""});chop.classList.add("go");return 1}
 
-function mapArt(){seed=77;var I='#16232B',C='#F7F2E8',V='#BE3A2B',F='fill="currentColor" stroke="none"',o='';
+function mapArt(){seed=77;var I='#F7F2E8',C='#0F1D24',V='#BE3A2B',F='fill="currentColor" stroke="none"',o='';
  o+='<defs><clipPath id="mp"><path d="M6 5L394 3L396 235L4 237Z"/></clipPath></defs><rect width="400" height="240" fill="'+C+'"/><g clip-path="url(#mp)">';
  o+=dots(6,6,388,92,6.4,2.9,0,"y");
  /* skyline + minaret, solid ink with cream windows */
