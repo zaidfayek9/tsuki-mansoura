@@ -1,6 +1,8 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" translate="no" class="notranslate">
 <head>
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tsuki | Sushi in London</title>
@@ -55,11 +57,11 @@ button{font:inherit;cursor:pointer}
 .item .ds{grid-column:1/2;font-size:14px;opacity:.7}
 .offers-h{margin-top:24px}.food-h{position:relative}
 .offers-h h3{font-family:Kufi;font-size:22px;font-weight:700;color:#16232B;margin:0}
-#chefWalk{position:absolute;left:0;bottom:-4px;width:96px;opacity:0;transform:translateX(-130px);pointer-events:none;transform-origin:50% 100%}
+#chefWalk{position:absolute;right:0;bottom:-4px;width:96px;opacity:0;transform:translateX(130px);pointer-events:none;transform-origin:50% 100%}
 #chefWalk.in{opacity:1;transform:none;transition:transform 1s ease-out,opacity .45s ease-out}
-#chefWalk.point{transform:rotate(-6deg) translate(10px,-4px);transition:transform .45s ease-in-out}
-#chefWalk.out{opacity:0;transform:translateX(-130px);transition:transform .7s ease-in,opacity .7s ease-in}
-.speech{position:absolute;left:0;bottom:-78px;width:190px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
+#chefWalk.point{transform:rotate(6deg) translate(-10px,-4px);transition:transform .45s ease-in-out}
+#chefWalk.out{opacity:0;transform:translateX(130px);transition:transform .7s ease-in,opacity .7s ease-in}
+.speech{position:absolute;right:0;bottom:-78px;width:190px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
 #chefWalk.point~.x{}.food-h:has(#chefWalk.point:not(.out)) .speech{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){#chefWalk,#chefWalk.in,#chefWalk.point,#chefWalk.out{transition:none}}.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.pkg{position:relative;padding:16px 10px 14px}@media(max-width:640px){.pkgs{grid-template-columns:1fr;max-width:300px;margin-inline:auto}}.note{font-size:12px;opacity:.5;margin-top:14px}
 .map{width:100%;height:auto;border:1px solid rgba(247,242,232,.4);display:block;margin-bottom:18px;background:#0F1D24}
